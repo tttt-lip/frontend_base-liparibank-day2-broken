@@ -7,12 +7,12 @@
 
 class LoginController {
   constructor() {
-    this.loginForm   = document.getElementById('login-form');
-    this.errorMsg    = document.getElementById('error-message');
-    this.submitBtn   = document.getElementById('submit-btn');
-    this.isLoading   = false;
+    this.loginForm = document.getElementById('login-form');
+    this.errorMsg = document.getElementById('error-message');
+    this.submitBtn = document.getElementById('submit-btn');
+    this.isLoading = false;
 
-    this.loginForm.addEventListener('submit', this.handleSubmit);
+    this.loginForm.addEventListener('submit', e => this.handleSubmit(e));
   }
 
   handleSubmit(event) {
@@ -23,7 +23,7 @@ class LoginController {
 
     const username = document.getElementById('username').value.trim();
     const password = document.getElementById('password').value;
-
+    console.log(username,password)
     this.showError('');
 
     if (!username || !password) {
