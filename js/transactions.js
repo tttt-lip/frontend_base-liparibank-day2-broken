@@ -102,7 +102,7 @@ function applyFilters() {
   const categoryFilter = document.getElementById('filter-category')?.value || 'all';
   const sortBy         = document.getElementById('sort-select')?.value     || 'date-desc';
 
-  const sorted = transactions.sort((a, b) => {
+  const sorted = transactions.toSorted((a, b) => {
     switch (sortBy) {
       case 'date-desc':   return new Date(b.date) - new Date(a.date);
       case 'date-asc':    return new Date(a.date) - new Date(b.date);
